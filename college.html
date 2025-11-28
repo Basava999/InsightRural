@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Details | InsightRural</title>
+    <link rel="stylesheet" href="css/college.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>InsightRural</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Chat</a></li>
+                    <li><a href="#" class="active">Colleges</a></li>
+                    <li><a href="hostels.html">Hostels</a></li>
+                    <li><a href="scholarships.html">Scholarships</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="college-container">
+        <div class="page-header">
+            <h1>KCET Engineering Colleges</h1>
+            <p>Complete information about top engineering colleges in Karnataka with KCET cutoff ranks and fees</p>
+        </div>
+
+        <div class="filters-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="collegeSearch" placeholder="Search colleges by name or location...">
+            </div>
+            <div class="filter-controls">
+                <select id="locationFilter">
+                    <option value="">All Locations</option>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Mysuru">Mysuru</option>
+                    <option value="Tumkur">Tumkur</option>
+                    <option value="Hubballi">Hubballi</option>
+                </select>
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="Government">Government</option>
+                    <option value="Private">Private</option>
+                </select>
+                <button id="resetFilters" class="reset-btn">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <div class="college-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalColleges">12</div>
+                <div class="stat-label">Total Colleges</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="bangaloreColleges">7</div>
+                <div class="stat-label">In Bangalore</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">₹18K - ₹2L</div>
+                <div class="stat-label">Fee Range</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">200 - 25K</div>
+                <div class="stat-label">KCET Rank Range</div>
+            </div>
+        </div>
+
+        <div class="colleges-grid" id="collegesGrid">
+            <!-- Colleges will be dynamically loaded here -->
+        </div>
+
+        <div class="disclaimer-section">
+            <h3><i class="fas fa-exclamation-triangle"></i> Important Disclaimer</h3>
+            <p>The Cutoff Ranks and Fees are indicative based on recent years' trends and general categories (GM, Round 1). The actual KCET Cutoff varies significantly by category (SC/ST/OBC/HK) and counseling round. The 'Annual Fee' refers to the expected CET Quota Fee, which is officially published by KEA/Government and is subject to change.</p>
+        </div>
+    </div>
+
+    <!-- College Detail Modal -->
+    <div class="modal" id="collegeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalCollegeName">College Name</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="college-basic-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="modalLocation">Location</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-university"></i>
+                        <span id="modalType">Type</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-hashtag"></i>
+                        <span id="modalCode">KCET Code</span>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Key Branches</h3>
+                    <div class="branches-list" id="modalBranches">
+                        <!-- Branches will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>KCET Cutoff Ranks (GM Round 1 - Indicative)</h3>
+                    <div class="cutoff-info">
+                        <div class="cutoff-item">
+                            <span class="branch-name">CSE</span>
+                            <span class="rank-range" id="modalCseCutoff">Rank Range</span>
+                        </div>
+                        <div class="cutoff-item">
+                            <span class="branch-name">ECE</span>
+                            <span class="rank-range" id="modalEceCutoff">Rank Range</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Annual Fees (CET Quota - Indicative)</h3>
+                    <div class="fee-info" id="modalFee">
+                        <!-- Fee info will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn primary">
+                        <i class="fas fa-download"></i> Save Details
+                    </button>
+                    <button class="action-btn secondary">
+                        <i class="fas fa-share"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/college-data.js"></script>
+    <script src="js/college.js"></script>
+</body>
+</html>

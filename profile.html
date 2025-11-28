@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | InsightRural</title>
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>InsightRural</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Chat</a></li>
+                    <li><a href="college.html">Colleges</a></li>
+                    <li><a href="hostels.html">Hostels</a></li>
+                    <li><a href="scholarships.html">Scholarships</a></li>
+                    <li><a href="#" class="active">Profile</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar-section">
+                <div class="avatar-container">
+                    <img id="profileAvatar" src="https://via.placeholder.com/150/4361ee/ffffff?text=AD" alt="Profile Avatar" class="profile-avatar">
+                    <div class="avatar-overlay">
+                        <i class="fas fa-camera"></i>
+                        <span>Change Photo</span>
+                    </div>
+                    <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                </div>
+                <div class="profile-info">
+                    <h1 id="studentName">Arun D N</h1>
+                    <p class="student-id">Student ID: IR2024001</p>
+                    <p class="last-updated">Last updated: <span id="lastUpdated">Just now</span></p>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <button class="action-btn primary" id="saveProfileBtn">
+                    <i class="fas fa-save"></i> Save Profile
+                </button>
+                <button class="action-btn secondary" id="downloadProfileBtn">
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+                <button class="action-btn outline" id="printProfileBtn">
+                    <i class="fas fa-print"></i> Print
+                </button>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <form id="studentProfileForm">
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-user"></i>
+                        <h2>Personal Information</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required value="Arun D N">
+                        </div>
+                        <div class="form-group">
+                            <label for="dateOfBirth">Date of Birth *</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" required value="2003-05-15">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" name="gender" required>
+                                <option value="Male" selected>Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="aadhaarNumber">Aadhaar Number *</label>
+                            <input type="text" id="aadhaarNumber" name="aadhaarNumber" required value="1234 5678 9012">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-address-book"></i>
+                        <h2>Contact Information</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required value="arun.dn@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required value="9876543210">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="address">Residential Address *</label>
+                            <textarea id="address" name="address" required rows="3">#123, 4th Cross, Rajajinagar, Bangalore - 560010</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="pincode">Pincode *</label>
+                            <input type="text" id="pincode" name="pincode" required value="560010">
+                        </div>
+                        <div class="form-group">
+                            <label for="district">District *</label>
+                            <input type="text" id="district" name="district" required value="Bangalore Urban">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Information -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h2>Academic Information</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="currentCollege">Current College *</label>
+                            <input type="text" id="currentCollege" name="currentCollege" required value="RV College of Engineering">
+                        </div>
+                        <div class="form-group">
+                            <label for="course">Course *</label>
+                            <input type="text" id="course" name="course" required value="B.E. Computer Science">
+                        </div>
+                        <div class="form-group">
+                            <label for="yearOfStudy">Year of Study *</label>
+                            <select id="yearOfStudy" name="yearOfStudy" required>
+                                <option value="1">1st Year</option>
+                                <option value="2" selected>2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="collegeId">College ID *</label>
+                            <input type="text" id="collegeId" name="collegeId" required value="RVCE2022001">
+                        </div>
+                        <div class="form-group">
+                            <label for="satsId">SATS ID</label>
+                            <input type="text" id="satsId" name="satsId" value="SATSKAR001">
+                        </div>
+                        <div class="form-group">
+                            <label for="kcetRank">KCET Rank</label>
+                            <input type="number" id="kcetRank" name="kcetRank" value="1250">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marks Information -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-chart-bar"></i>
+                        <h2>Academic Performance</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tenthPercentage">10th Percentage *</label>
+                            <input type="number" id="tenthPercentage" name="tenthPercentage" step="0.01" required value="92.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="twelfthPercentage">12th/PUC Percentage *</label>
+                            <input type="number" id="twelfthPercentage" name="twelfthPercentage" step="0.01" required value="88.3">
+                        </div>
+                        <div class="form-group">
+                            <label for="currentCGPA">Current CGPA *</label>
+                            <input type="number" id="currentCGPA" name="currentCGPA" step="0.01" required value="8.75">
+                        </div>
+                        <div class="form-group">
+                            <label for="backlogs">Number of Backlogs</label>
+                            <input type="number" id="backlogs" name="backlogs" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category & Income Information -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-users"></i>
+                        <h2>Category & Income Details</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" name="category" required>
+                                <option value="GM">General Merit (GM)</option>
+                                <option value="SC">SC</option>
+                                <option value="ST">ST</option>
+                                <option value="OBC">OBC</option>
+                                <option value="CAT-1" selected>Category-1</option>
+                                <option value="CAT-2A">Category-2A</option>
+                                <option value="CAT-2B">Category-2B</option>
+                                <option value="CAT-3A">Category-3A</option>
+                                <option value="CAT-3B">Category-3B</option>
+                                <option value="EWS">EWS</option>
+                                <option value="Minority">Minority</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="annualIncome">Annual Family Income (₹) *</label>
+                            <input type="number" id="annualIncome" name="annualIncome" required value="180000">
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeCertificateNo">Income Certificate Number</label>
+                            <input type="text" id="incomeCertificateNo" name="incomeCertificateNo" value="INC/KAR/2023/001">
+                        </div>
+                        <div class="form-group">
+                            <label for="casteCertificateNo">Caste Certificate Number</label>
+                            <input type="text" id="casteCertificateNo" name="casteCertificateNo" value="CAT/KAR/2023/001">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parent/Guardian Information -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-users"></i>
+                        <h2>Parent/Guardian Information</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fatherName">Father's Name *</label>
+                            <input type="text" id="fatherName" name="fatherName" required value="Dinesh N">
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherOccupation">Father's Occupation</label>
+                            <input type="text" id="fatherOccupation" name="fatherOccupation" value="Government Employee">
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherAadhaar">Father's Aadhaar</label>
+                            <input type="text" id="fatherAadhaar" name="fatherAadhaar" value="1234 5678 9013">
+                        </div>
+                        <div class="form-group">
+                            <label for="motherName">Mother's Name *</label>
+                            <input type="text" id="motherName" name="motherName" required value="Lakshmi D">
+                        </div>
+                        <div class="form-group">
+                            <label for="motherOccupation">Mother's Occupation</label>
+                            <input type="text" id="motherOccupation" name="motherOccupation" value="Teacher">
+                        </div>
+                        <div class="form-group">
+                            <label for="motherAadhaar">Mother's Aadhaar</label>
+                            <input type="text" id="motherAadhaar" name="motherAadhaar" value="1234 5678 9014">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bank Details -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-university"></i>
+                        <h2>Bank Account Details</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="bankName">Bank Name *</label>
+                            <input type="text" id="bankName" name="bankName" required value="State Bank of India">
+                        </div>
+                        <div class="form-group">
+                            <label for="accountNumber">Account Number *</label>
+                            <input type="text" id="accountNumber" name="accountNumber" required value="12345678901">
+                        </div>
+                        <div class="form-group">
+                            <label for="ifscCode">IFSC Code *</label>
+                            <input type="text" id="ifscCode" name="ifscCode" required value="SBIN0000123">
+                        </div>
+                        <div class="form-group">
+                            <label for="accountHolder">Account Holder Name *</label>
+                            <input type="text" id="accountHolder" name="accountHolder" required value="Arun D N">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Document Upload Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-file-upload"></i>
+                        <h2>Document Upload</h2>
+                    </div>
+                    <div class="documents-grid">
+                        <div class="document-item">
+                            <label class="document-label">
+                                <i class="fas fa-id-card"></i>
+                                <span>Aadhaar Card</span>
+                                <small>Upload front and back</small>
+                            </label>
+                            <input type="file" class="document-upload" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                            <div class="upload-status">Not uploaded</div>
+                        </div>
+                        <div class="document-item">
+                            <label class="document-label">
+                                <i class="fas fa-file-alt"></i>
+                                <span>10th Marks Card</span>
+                                <small>Previous year marks card</small>
+                            </label>
+                            <input type="file" class="document-upload" accept=".pdf,.jpg,.jpeg,.png">
+                            <div class="upload-status">Not uploaded</div>
+                        </div>
+                        <div class="document-item">
+                            <label class="document-label">
+                                <i class="fas fa-file-alt"></i>
+                                <span>12th/PUC Marks Card</span>
+                                <small>Previous year marks card</small>
+                            </label>
+                            <input type="file" class="document-upload" accept=".pdf,.jpg,.jpeg,.png">
+                            <div class="upload-status">Not uploaded</div>
+                        </div>
+                        <div class="document-item">
+                            <label class="document-label">
+                                <i class="fas fa-receipt"></i>
+                                <span>Fee Receipt</span>
+                                <small>Current academic year</small>
+                            </label>
+                            <input type="file" class="document-upload" accept=".pdf,.jpg,.jpeg,.png">
+                            <div class="upload-status">Not uploaded</div>
+                        </div>
+                        <div class="document-item">
+                            <label class="document-label">
+                                <i class="fas fa-certificate"></i>
+                                <span>Income Certificate</span>
+                                <small>Issued by competent authority</small>
+                            </label>
+                            <input type="file" class="document-upload" accept=".pdf,.jpg,.jpeg,.png">
+                            <div class="upload-status">Not uploaded</div>
+                        </div>
+                        <div class="document-item">
+                            <label class="document-label">
+                                <i class="fas fa-certificate"></i>
+                                <span>Caste Certificate</span>
+                                <small>If applicable</small>
+                            </label>
+                            <input type="file" class="document-upload" accept=".pdf,.jpg,.jpeg,.png">
+                            <div class="upload-status">Not uploaded</div>
+                        </div>
+                        <div class="document-item">
+                            <label class="document-label">
+                                <i class="fas fa-passport"></i>
+                                <span>Bonafide Certificate</span>
+                                <small>From educational institution</small>
+                            </label>
+                            <input type="file" class="document-upload" accept=".pdf,.jpg,.jpeg,.png">
+                            <div class="upload-status">Not uploaded</div>
+                        </div>
+                        <div class="document-item">
+                            <label class="document-label">
+                                <i class="fas fa-landmark"></i>
+                                <span>Domicile Certificate</span>
+                                <small>Proof of Karnataka domicile</small>
+                            </label>
+                            <input type="file" class="document-upload" accept=".pdf,.jpg,.jpeg,.png">
+                            <div class="upload-status">Not uploaded</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> Save All Changes
+                    </button>
+                    <button type="button" class="reset-btn" id="resetFormBtn">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Profile Summary Sidebar -->
+        <div class="profile-summary">
+            <div class="summary-card">
+                <h3>Profile Completion</h3>
+                <div class="completion-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                    <span class="progress-text">85% Complete</span>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h3>Quick Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <div class="stat-value">8.75</div>
+                            <div class="stat-label">CGPA</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-trophy"></i>
+                        <div>
+                            <div class="stat-value">1250</div>
+                            <div class="stat-label">KCET Rank</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-rupee-sign"></i>
+                        <div>
+                            <div class="stat-value">1.8L</div>
+                            <div class="stat-label">Annual Income</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-file-alt"></i>
+                        <div>
+                            <div class="stat-value">3/8</div>
+                            <div class="stat-label">Documents</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h3>Eligible Scholarships</h3>
+                <div class="scholarship-list">
+                    <div class="scholarship-item eligible">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Post Matric Scholarship</span>
+                    </div>
+                    <div class="scholarship-item eligible">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Vidyasiri Scheme</span>
+                    </div>
+                    <div class="scholarship-item not-eligible">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Minority Scholarship</span>
+                    </div>
+                    <div class="scholarship-item eligible">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Merit-cum-Means</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h3>Recent Activities</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <i class="fas fa-user-edit"></i>
+                        <div>
+                            <div class="activity-text">Profile updated</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-file-upload"></i>
+                        <div>
+                            <div class="activity-text">Documents uploaded</div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-search"></i>
+                        <div>
+                            <div class="activity-text">Scholarship checked</div>
+                            <div class="activity-time">2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Profile Saved Successfully!</h3>
+            <p>Your profile information has been updated and saved to the database.</p>
+            <button class="modal-btn" id="closeSuccessModal">OK</button>
+        </div>
+    </div>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>

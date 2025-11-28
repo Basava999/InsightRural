@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostels | InsightRural</title>
+    <link rel="stylesheet" href="css/hostels.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>InsightRural</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Chat</a></li>
+                    <li><a href="college.html">Colleges</a></li>
+                    <li><a href="#" class="active">Hostels</a></li>
+                    <li><a href="scholarships.html">Scholarships</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hostels-container">
+        <div class="page-header">
+            <h1>Government Hostels for Students</h1>
+            <p>Find BCM, Minority, SC/ST hostels with complete details and location maps</p>
+        </div>
+
+        <div class="hostel-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalHostels">24</div>
+                <div class="stat-label">Total Hostels</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="boysHostels">15</div>
+                <div class="stat-label">Boys Hostels</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="girlsHostels">9</div>
+                <div class="stat-label">Girls Hostels</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">₹1,250</div>
+                <div class="stat-label">Monthly Food Allowance</div>
+            </div>
+        </div>
+
+        <div class="filters-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="hostelSearch" placeholder="Search hostels by name, location...">
+            </div>
+            <div class="filter-controls">
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="BCM">BCM Hostels</option>
+                    <option value="Minority">Minority Hostels</option>
+                    <option value="SC/ST">SC/ST Hostels</option>
+                </select>
+                <select id="genderFilter">
+                    <option value="">All Genders</option>
+                    <option value="Boys">Boys</option>
+                    <option value="Girls">Girls</option>
+                </select>
+                <select id="districtFilter">
+                    <option value="">All Districts</option>
+                    <option value="Bengaluru Urban">Bengaluru Urban</option>
+                    <option value="Bengaluru Rural">Bengaluru Rural</option>
+                </select>
+                <button id="resetFilters" class="reset-btn">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <div class="quick-info">
+            <div class="info-card">
+                <h3><i class="fas fa-rupee-sign"></i> Financial Benefits</h3>
+                <ul>
+                    <li>₹1,250 monthly food allowance per student</li>
+                    <li>10 months financial support annually</li>
+                    <li>Total: ₹12,500 per student per year</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3><i class="fas fa-user-graduate"></i> Eligibility Criteria</h3>
+                <ul>
+                    <li><strong>SC/ST & CAT-1:</strong> Family income upto ₹2.5 Lakhs</li>
+                    <li><strong>CAT-2A/2B/3A/3B:</strong> Family income upto ₹1 Lakh</li>
+                    <li>Pre-graduation to Master graduation students</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3><i class="fas fa-percentage"></i> Category Distribution</h3>
+                <ul>
+                    <li>Category-1: 20% seats</li>
+                    <li>Category-2A: 25% seats</li>
+                    <li>Category-2B: 20% seats</li>
+                    <li>Category-3A: 20% seats</li>
+                    <li>Category-3B: 15% seats</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-layout">
+            <div class="hostels-list">
+                <h3>Available Hostels</h3>
+                <div class="hostels-grid" id="hostelsGrid">
+                    <!-- Hostels will be dynamically loaded here -->
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <h3>Hostel Locations</h3>
+                <div id="hostelMap"></div>
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="legend-color boys"></span>
+                        <span>Boys Hostel</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color girls"></span>
+                        <span>Girls Hostel</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="application-process">
+            <h3><i class="fas fa-clipboard-list"></i> Application Process</h3>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Check Eligibility</h4>
+                        <p>Verify your category and family income limits</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Collect Documents</h4>
+                        <p>Income certificate, caste certificate, marks cards</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Apply Online/Offline</h4>
+                        <p>Submit application through concerned department</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Get Admission</h4>
+                        <p>Receive hostel admission and start receiving benefits</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hostel Detail Modal -->
+    <div class="modal" id="hostelModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalHostelName">Hostel Name</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="hostel-basic-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="modalLocation">Location</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-venus-mars"></i>
+                        <span id="modalGender">Gender</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-hashtag"></i>
+                        <span id="modalCode">Hostel Code</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-users"></i>
+                        <span id="modalCapacity">Capacity</span>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Hostel Type & Category</h3>
+                    <div class="type-info">
+                        <span class="type-badge" id="modalType">Type</span>
+                        <span class="category-badge" id="modalCategory">Category</span>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Financial Benefits</h3>
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <i class="fas fa-utensils"></i>
+                            <div>
+                                <strong>Food Allowance:</strong> ₹1,250 per month
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <strong>Duration:</strong> 10 months per year
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-calculator"></i>
+                            <div>
+                                <strong>Total Annual Benefit:</strong> ₹12,500 per student
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Eligibility Criteria</h3>
+                    <div class="eligibility-info">
+                        <div class="eligibility-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Family income limit as per category</span>
+                        </div>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Studying from Pre-graduation to Master graduation</span>
+                        </div>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Belongs to eligible category (BCM/SC/ST/Minority)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Location & Contact</h3>
+                    <div class="location-info">
+                        <div id="modalMap" class="mini-map"></div>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="fas fa-map-pin"></i>
+                                <span id="modalFullAddress">Full Address</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span id="modalContact">Contact Number</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn primary" id="getDirectionsBtn">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </button>
+                    <button class="action-btn secondary" id="saveHostelBtn">
+                        <i class="fas fa-bookmark"></i> Save for Later
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/hostels-data.js"></script>
+    <script src="js/hostels.js"></script>
+</body>
+</html>

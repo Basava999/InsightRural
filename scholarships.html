@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarships | InsightRural</title>
+    <link rel="stylesheet" href="css/scholarships.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>InsightRural</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Chat</a></li>
+                    <li><a href="college.html">Colleges</a></li>
+                    <li><a href="hostels.html">Hostels</a></li>
+                    <li><a href="#" class="active">Scholarships</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="scholarships-container">
+        <div class="page-header">
+            <h1>Scholarships for Students</h1>
+            <p>Discover government and private scholarships to support your education journey</p>
+        </div>
+
+        <div class="scholarship-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalScholarships">25</div>
+                <div class="stat-label">Total Scholarships</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="governmentScholarships">15</div>
+                <div class="stat-label">Government Schemes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="privateScholarships">10</div>
+                <div class="stat-label">Private Scholarships</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">₹5K - ₹2L</div>
+                <div class="stat-label">Scholarship Range</div>
+            </div>
+        </div>
+
+        <div class="filters-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="scholarshipSearch" placeholder="Search scholarships by name, category...">
+            </div>
+            <div class="filter-controls">
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="Government">Government</option>
+                    <option value="Private">Private</option>
+                </select>
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="Merit-based">Merit-based</option>
+                    <option value="Means-based">Means-based</option>
+                    <option value="Merit-cum-Means">Merit-cum-Means</option>
+                    <option value="SC/ST">SC/ST</option>
+                    <option value="OBC">OBC</option>
+                    <option value="Minority">Minority</option>
+                    <option value="Girl Child">Girl Child</option>
+                </select>
+                <select id="amountFilter">
+                    <option value="">Any Amount</option>
+                    <option value="0-50000">Up to ₹50,000</option>
+                    <option value="50000-100000">₹50,000 - ₹1,00,000</option>
+                    <option value="100000+">Above ₹1,00,000</option>
+                </select>
+                <button id="resetFilters" class="reset-btn">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <div class="quick-categories">
+            <h3>Quick Categories</h3>
+            <div class="category-chips">
+                <div class="category-chip" data-category="SC/ST">SC/ST Scholarships</div>
+                <div class="category-chip" data-category="Girl Child">Girl Child</div>
+                <div class="category-chip" data-category="Merit-based">Merit-based</div>
+                <div class="category-chip" data-category="Means-based">Means-based</div>
+                <div class="category-chip" data-category="Minority">Minority</div>
+            </div>
+        </div>
+
+        <div class="scholarships-grid" id="scholarshipsGrid">
+            <!-- Scholarships will be dynamically loaded here -->
+        </div>
+
+        <div class="application-tips">
+            <h3><i class="fas fa-lightbulb"></i> Scholarship Application Tips</h3>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h4>Document Preparation</h4>
+                    <p>Keep ready: Income certificate, caste certificate, marks cards, bank details, passport photos</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>Early Application</h4>
+                    <p>Apply well before deadlines. Many scholarships have limited seats and early applications get preference</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-check-double"></i>
+                    <h4>Double Check</h4>
+                    <p>Verify all details before submission. Incorrect information can lead to rejection</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-copy"></i>
+                    <h4>Multiple Copies</h4>
+                    <p>Keep photocopies of all submitted documents for future reference</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scholarship Detail Modal -->
+    <div class="modal" id="scholarshipModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalScholarshipName">Scholarship Name</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="scholarship-basic-info">
+                    <div class="info-item">
+                        <i class="fas fa-university"></i>
+                        <span id="modalProvider">Provider</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-tag"></i>
+                        <span id="modalType">Type</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-indian-rupee-sign"></i>
+                        <span id="modalAmount">Amount</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-calendar"></i>
+                        <span id="modalDeadline">Deadline</span>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Eligibility Criteria</h3>
+                    <div class="eligibility-list" id="modalEligibility">
+                        <!-- Eligibility will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Required Documents</h3>
+                    <div class="documents-list" id="modalDocuments">
+                        <!-- Documents will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Application Process</h3>
+                    <div class="process-steps" id="modalProcess">
+                        <!-- Process steps will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h3>Benefits & Coverage</h3>
+                    <div class="benefits-list" id="modalBenefits">
+                        <!-- Benefits will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-details" id="modalContact">
+                        <!-- Contact info will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn primary" id="applyNowBtn">
+                        <i class="fas fa-external-link-alt"></i> Apply Now
+                    </button>
+                    <button class="action-btn secondary" id="saveScholarshipBtn">
+                        <i class="fas fa-bookmark"></i> Save for Later
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/scholarships-data.js"></script>
+    <script src="js/scholarships.js"></script>
+</body>
+</html>
